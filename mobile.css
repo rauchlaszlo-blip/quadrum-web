@@ -1,0 +1,101 @@
+@media(max-width:767px){
+html.qmobile {scroll-behavior:auto}
+.qmobile body>.header,.qmobile body>.floating-quote,.qmobile body>main>.hero,.qmobile body>main>.contact,.qmobile:not(.qmore) body>main {display:none}
+.qmobile .consent-banner{position:static;max-width:560px;margin:12px auto;width:95%}
+.qmobile .consent-banner p{font-size:13px}
+.qmobile .consent-actions{display:flex;gap:8px;flex-wrap:wrap}
+#qm *:where(:not(svg,path)){all:revert;box-sizing:border-box}
+#qm *{box-sizing:border-box}
+#qm{color:#202e27;font:16px Arial,sans-serif;max-width:560px;margin:auto;background:#faf8f2;position:relative}
+#qm button, #qm select, #qm input, #qm textarea{font:inherit;color:inherit}
+#qm button{background:none;border:none;padding:0;cursor:pointer}
+#qm header, #qm .row, #qm .arrows, #qm .brand, #qm .cta, #qm .lang{display:flex;align-items:center;justify-content:space-between}
+#qm header{padding:0 5%;height:65px}
+#qm .brand{gap:9px;font:21px Georgia;letter-spacing:1.6px}
+#qm .brand small{display:block;font:9px Arial;letter-spacing:4.7px;text-align:center;margin-top:1px}
+#qm .lang{gap:2px;font:bold 12px Arial}
+#qm .lang button{width:36px;height:40px;color:#746e62}
+#qm .lang button.active{color:#20382c;text-decoration:underline;text-underline-offset:6px}
+#qm figure{margin:0;position:relative;color:white;background:#38271e}
+#qm figure img{display:block;width:100%;height:clamp(196px,33svh,310px);object-fit:cover}
+#qm figure img{transform:scale(1.12)}
+#qm figure>button{overflow:hidden;width:100%;display:block}
+#qm figcaption{position:absolute;inset:auto 0 0;padding:52px 5% 16px; background:linear-gradient(transparent,#1a1209b8);pointer-events:none}
+#qm figcaption span{font-size:14px}
+#qm figcaption small{font-size:11px;letter-spacing:1px;margin-right:10px}
+#qm .arrows{gap:8px;pointer-events:auto}
+#qm .arrows button{width:39px;height:39px;border:1px solid #fff9;border-radius:50%;font:26px Georgia;background:#281a1126}
+#qm main{text-align:center;padding:25px 5% 23px}
+#qm .cap{display:flex;justify-content:center;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:1.65px;font:bold 10px Arial;color:#815736}
+#qm .cap:before, #qm .cap:after{content:'';height:1px;background:#b49a7c;width:24px}
+#qm h1, #qm h2, #qm p{margin:0}
+#qm h1{font:normal min(9.9vw,42px)/1.07 Georgia;letter-spacing:-1.3px;margin:12px 0 17px}
+#qm i{color:#86532e}
+#qm strong{font-size:22px;letter-spacing:-.6px}
+#qm p{font-size:14px;line-height:1.45;color:#544f46;margin:5px 0 17px}
+#qm .cta{background:#203d30;color:white;padding:0 18px;font-weight:bold;min-height:53px;width:100%;border-radius:5px;gap:6px;justify-content:center}
+#qm .cta:after{content:'⟶';font:22px Arial;margin-left:6px}
+#qm .cta:hover{background:#315642}
+#qm .link{margin:15px 0 0;font-size:14px;border-bottom:1px solid #887962;padding-bottom:3px}
+#qm section, #qm form{padding:28px 5%}
+#qm section{background:#eee9df}
+#qm h2{font:normal 29px/1.12 Georgia;letter-spacing:-.8px}
+#qm .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 22px}
+#qm .grid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-bottom:8px;border-radius:3px}
+#qm .grid button{font-size:clamp(11px,3.3vw,14px);font-weight:bold;overflow-wrap:anywhere;align-self:start}
+#qm .grid button:hover img{outline:2px solid #805328}
+#qm details{border-top:1px solid #c5bdae}
+#qm summary{cursor:pointer;list-style:none;padding:15px 0;font-size:14px;font-weight:bold}
+#qm summary:after{content:'+';float:right}
+#qm details[open] summary:after{content:'−'}
+#qm form{padding-bottom:60px;min-height:calc(100svh - 96px)}
+#qm form .cap{justify-content:start;margin-bottom:12px}
+#qm form .cap:before{display:none}
+#qm label{display:block;font:bold 14px Arial;margin:14px 0}
+#qm input, #qm select, #qm textarea{display:block;width:100%;background:#fffefa;border:1px solid #a69f8e;border-radius:4px;padding:12px 9px;margin-top:6px;font:16px Arial;min-width:0}
+#qm form .row{gap:12px}
+#qm form .row label{width:50%;margin:0;min-width:0}
+#qm .check{display:flex;gap:10px;align-items:start;font:14px/1.4 Arial}
+#qm input[type=checkbox]{width:21px;height:21px;flex-shrink:0;margin:0;accent-color:#203d30}
+#qm form details{border-bottom:1px solid #c5bdae}
+#qm aside{position:fixed;bottom:0;width:100%;max-width:560px;background:#faf8f2;padding:9px 5%;box-shadow:0 -4px 16px #2221}
+#qm dialog{border:none;background:#faf8f2;color:inherit;width:min(94%,440px);padding:16px}
+#qm dialog::backdrop{background:#13211cc9}
+#qm dialog img{width:100%;max-height:52svh;object-fit:contain;margin:14px 0}
+#qm dialog .row button{font-size:28px;width:40px}
+#qm dialog h2{font-size:24px}
+#qm footer{background:#203d30;color:white;text-align:center;padding:22px;font:13px Arial}
+#qm footer p{color:#f4edde;margin:6px 0}
+#qm form small{display:block;text-align:center;margin:10px 0;color:#665a4d}
+html[lang=de] #qm h1{font-size:min(9.25vw,40px)}
+@media(max-width:355px){#qm .cta{font-size:14px;padding:0 6px}
+#qm .brand{font-size:18px}
+#qm .cap{letter-spacing:1px}
+#qm strong{font-size:20px}
+}
+
+
+#qm [hidden]{display:none}
+#qm aside{z-index:10;left:50%;transform:translateX(-50%);padding-bottom:max(9px,env(safe-area-inset-bottom))}
+#qm form{min-height:0;padding-bottom:24px}
+#qm .policy{display:block;color:#203d30;margin:12px 0;font-size:14px}
+#qm .more{width:100%;padding:20px;background:#eee9df}
+#qm dialog{max-height:90svh;overflow:auto}
+#qm .lang button{width:32px}
+#qm .check{color:#202e27}
+#qm button:focus-visible{outline:3px solid #bf8547}
+#qm .grid button{min-width:0}
+#qm .grid img{height:auto}
+#qm .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#qm input[type=checkbox]{appearance:auto}
+}
+@media(min-width:768px){#qm{display:none}}
+@media(max-width:767px){
+#qm .consent-banner{position:static;transform:none;width:auto;margin:0;padding:14px 5%;background:#fff;border-block:1px solid #d5cfbf;font:14px Arial;display:block}
+#qm .consent-banner strong{font: bold 14px Arial;letter-spacing:0}
+#qm .consent-banner p{font-size:13px;margin:6px 0}
+#qm .consent-banner a{font-size:13px;color:inherit}
+#qm .consent-actions{display:flex;gap:12px;margin:10px 0 0}
+#qm .consent-actions button{flex:1;padding:10px;border:1px solid #203d30;border-radius:4px}
+#qm .consent-actions button.accept{background:#203d30;color:white}
+}

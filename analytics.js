@@ -41,7 +41,11 @@
       const value=e.target.getAttribute("data-consent");
       if(value) setConsent(value);
     });
-    document.body.appendChild(box);
+    const mobile=document.getElementById("qm");
+    if(mobile && mobile.offsetWidth){
+      mobile.querySelector("main").after(box);
+      if(document.readyState==="complete") box.scrollIntoView();
+    }else document.body.appendChild(box);
   }
 
   function addConsentSettings(){
@@ -65,8 +69,7 @@
       else if(href.includes("wa.me")) track("whatsapp_kattintas");
       else if(href.includes("m.me")) track("messenger_kattintas");
     }));
-    const form=document.querySelector("form.form");
-    if(form){
+    document.querySelectorAll("form.form").forEach(form=>{
       let started=false;
       form.addEventListener("input",()=>{if(!started){started=true;track("urlap_elkezdve")}});
       form.addEventListener("change",()=>{if(!started){started=true;track("urlap_elkezdve")}});
@@ -77,7 +80,7 @@
         },{threshold:.25});
         observer.observe(form);
       }
-    }
+    });
   }
 
   document.addEventListener("DOMContentLoaded",function(){
