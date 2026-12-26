@@ -20,6 +20,9 @@
 
   function setConsent(value){
     localStorage.setItem(storageKey,value);
+    localStorage.setItem("quadrum_meter_v1",value);
+    window.dispatchEvent(new CustomEvent("quadrum-consent",{detail:value}));
+    if(value==="declined" && window.__quadrumClarityLoaded){location.reload();return;}
     document.querySelector(".consent-banner")?.remove();
     if(value==="accepted") loadClarity();
   }
@@ -33,10 +36,10 @@
     const isEnglish=language==="en";
     box.setAttribute("aria-label",isGerman?"Einstellungen zur Besuchermessung":isEnglish?"Visitor measurement settings":"Látogatottságmérési beállítások");
     box.innerHTML=isGerman
-      ? '<div><strong>Helfen Sie uns, die Website zu verbessern?</strong><p>Mit Ihrer Einwilligung messen wir anonymisierte Besuchs- und Nutzungsdaten mit Microsoft Clarity.</p><a href="../adatkezeles.html">Datenschutzerklärung (Ungarisch)</a></div><div class="consent-actions"><button type="button" data-consent="declined">Ablehnen</button><button type="button" class="accept" data-consent="accepted">Akzeptieren</button></div>'
+      ? '<div><strong>Helfen Sie uns, die Website zu verbessern?</strong><p>Mit Ihrer Einwilligung analysieren wir die Nutzung mit unserem eigenen Zähler und Microsoft Clarity, einschließlich maskierter Sitzungsaufzeichnungen.</p><a href="/adatkezeles.html">Datenschutzerklärung (Ungarisch)</a></div><div class="consent-actions"><button type="button" data-consent="declined">Ablehnen</button><button type="button" class="accept" data-consent="accepted">Akzeptieren</button></div>'
       : isEnglish
-      ? '<div><strong>Help us improve the website</strong><p>With your consent, we measure anonymised visitor and usage data using Microsoft Clarity.</p><a href="../adatkezeles.html">Privacy Notice (Hungarian)</a></div><div class="consent-actions"><button type="button" data-consent="declined">Decline</button><button type="button" class="accept" data-consent="accepted">Accept</button></div>'
-      : '<div><strong>Segít jobbá tenni az oldalt?</strong><p>Hozzájárulás esetén névtelenített látogatottsági és használati adatokat mérünk a Microsoft Clarity segítségével.</p><a href="adatkezeles.html">Adatkezelési tájékoztató</a></div><div class="consent-actions"><button type="button" data-consent="declined">Elutasítom</button><button type="button" class="accept" data-consent="accepted">Elfogadom</button></div>';
+      ? '<div><strong>Help us improve the website</strong><p>With your consent, we analyse usage with our own counter and Microsoft Clarity, including masked session recordings.</p><a href="/adatkezeles.html">Privacy Notice (Hungarian)</a></div><div class="consent-actions"><button type="button" data-consent="declined">Decline</button><button type="button" class="accept" data-consent="accepted">Accept</button></div>'
+      : '<div><strong>Segít jobbá tenni az oldalt?</strong><p>Hozzájárulás esetén saját számlálónkkal és a Microsoft Clarityvel mérjük az oldal használatát, maszkolt munkamenet-felvételekkel is.</p><a href="adatkezeles.html">Adatkezelési tájékoztató</a></div><div class="consent-actions"><button type="button" data-consent="declined">Elutasítom</button><button type="button" class="accept" data-consent="accepted">Elfogadom</button></div>';
     box.addEventListener("click",function(e){
       const value=e.target.getAttribute("data-consent");
       if(value) setConsent(value);
@@ -86,7 +89,7 @@
   document.addEventListener("DOMContentLoaded",function(){
     const consent=localStorage.getItem(storageKey);
     if(consent==="accepted") loadClarity();
-    else if(consent!=="declined") showConsent();
+    if(consent!=="declined" && (consent!=="accepted" || localStorage.getItem("quadrum_meter_v1")!=="accepted")) showConsent();
     addConsentSettings();
     instrument();
   });
